@@ -57,7 +57,7 @@
 
                                 {{-- HAPUS (ADMIN SAJA) --}}
                                 @can('delete', $user)
-                                    <form method="POST"
+                                    {{-- <form method="POST"
                                           action="{{ route('users.destroy', $user) }}"
                                           onsubmit="return confirm('Yakin hapus user ini?')">
                                         @csrf
@@ -65,6 +65,19 @@
 
                                         <button class="px-4 py-2 bg-red-600 text-white text-sm rounded
                                                        hover:bg-red-700 transition">
+                                            Hapus
+                                        </button>
+                                    </form> --}}
+                                    <form method="POST"
+                                            action="{{ route('users.destroy', $user) }}"
+                                            class="delete-form">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="button"
+                                                class="px-4 py-2 bg-red-600 text-white text-sm rounded
+                                                    hover:bg-red-700 transition delete-btn"
+                                                data-nama="{{ $user->nama }}">
                                             Hapus
                                         </button>
                                     </form>
@@ -81,5 +94,28 @@
 
     </div>
 </div>
+<script>
+document.querySelectorAll('.delete-btn').forEach(button => {
+    button.addEventListener('click', function () {
+        const form = this.closest('form');
+        const nama = this.dataset.nama;
+
+        Swal.fire({
+            title: 'Hapus User?',
+            text: `User "${nama}" akan dihapus permanen`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#dc2626',
+            cancelButtonColor: '#6b7280',
+            confirmButtonText: 'Ya, hapus',
+            cancelButtonText: 'Batal',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();
+            }
+        });
+    });
+});
+</script>
 
 </x-app-layout>
