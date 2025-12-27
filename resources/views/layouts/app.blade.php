@@ -133,65 +133,16 @@
         © {{ date('Y') }} Profile Manager. All rights reserved.
     </div>
 </footer>
-    {{-- ================= TOAST NOTIFICATION ================= --}}
-    @if (session('success') || session('error'))
-
-    <div id="toast"
-        class="fixed top-6 right-6 z-50 max-w-sm
-                px-5 py-4 rounded-xl shadow-xl flex gap-3 items-start
-                text-white
-                {{ session('success') ? 'bg-green-600' : 'bg-red-600' }}
-                animate-toast">
-
-        {{-- ICON --}}
-        <div class="text-xl leading-none">
-            {{ session('success') ? '✅' : '⚠️' }}
-        </div>
-
-        {{-- MESSAGE --}}
-        <div class="text-sm font-medium">
-            {{ session('success') ?? session('error') }}
-        </div>
-
-    </div>
-
-    <style>
-    @keyframes toastIn {
-        from {
-            opacity: 0;
-            transform: translateX(30px);
-        }
-        to {
-            opacity: 1;
-            transform: translateX(0);
-        }
-    }
-    .animate-toast {
-        animation: toastIn .4s ease-out;
-    }
-    </style>
-
-    <script>
-    setTimeout(() => {
-        const toast = document.getElementById('toast');
-        if (toast) {
-            toast.style.opacity = '0';
-            toast.style.transition = 'opacity .4s ease';
-            setTimeout(() => toast.remove(), 400);
-        }
-    }, 3500);
-    </script>
-
-    @endif
-    {{-- ================= END TOAST ================= --}}
 
     {{-- ================= SWEETALERT2 ================= --}}
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 @if(session('success'))
 <script>
     Swal.fire({
         toast: true,
-        position: 'top-end',
+        position: 'top-start',
         icon: 'success',
         title: "{{ session('success') }}",
         showConfirmButton: false,
@@ -205,7 +156,7 @@
 <script>
     Swal.fire({
         toast: true,
-        position: 'top-end',
+        position: 'top-start',
         icon: 'error',
         title: "{{ session('error') }}",
         showConfirmButton: false,

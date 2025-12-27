@@ -72,12 +72,20 @@ Route::get('/members', function () {
 |--------------------------------------------------------------------------
 */
 Route::get('/users/{user}/edit', [UserController::class, 'edit'])
-    ->middleware('auth')
+    ->middleware(['auth', 'can:update,user'])
     ->name('users.edit');
 
 Route::patch('/users/{user}', [UserController::class, 'update'])
-    ->middleware('auth')
+    ->middleware(['auth', 'can:update,user'])
     ->name('users.update');
+
+// Route::get('/users/{user}/edit', [UserController::class, 'edit'])
+//     ->middleware('auth')
+//     ->name('users.edit');
+
+// Route::patch('/users/{user}', [UserController::class, 'update'])
+//     ->middleware('auth')
+//     ->name('users.update');
 
 /*
 |--------------------------------------------------------------------------

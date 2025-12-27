@@ -82,9 +82,14 @@
                                         </button>
                                     </form>
                                 @endcan
-
+                                @can('update', $user)
+                                <a href="{{ route('users.edit', $user) }}"
+                                class="px-4 py-2 bg-yellow-500 text-white text-sm rounded
+                                        hover:bg-yellow-600 transition">
+                                    Edit
+                                </a>
+                                @endcan
                             </div>
-
                         </div>
                     </div>
                 </div>

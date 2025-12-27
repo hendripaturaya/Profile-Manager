@@ -17,7 +17,7 @@ class User extends Authenticatable
         'nama',
         'email',
         'password',
-        'role',              // ✅ TAMBAHKAN
+        'role',
         'tanggal_lahir',
         'pekerjaan',
         'kota',
